@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Member: Create list"])
+    B["1. Enter list name"]
+    C["2. Validate normalized name"]
+    D["3. Check owner-scoped uniqueness"]
+    E["4. Save new list"]
+    O[("Objects: Session, ListName, TaskList")]
+    X["Alternative: Guest / invalid / duplicate: reject; no list"]
+    A --> B --> C --> D --> E
+    C -. reads .-> O
+    C -. invalid or empty .-> X
+    D -. alternative .-> X

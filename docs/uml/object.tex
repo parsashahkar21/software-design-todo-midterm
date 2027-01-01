@@ -1,0 +1,16 @@
+\documentclass[tikz,border=8pt]{standalone}
+\input{diagram-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\node[cls] (session) at (0,0) {\uml{43mm}{\underline{session: Session}}{userId = 1}{ }};
+\node[cls] (user) at (6,0) {\uml{58mm}{\underline{alice: User}}{id = 1\\username = "alice"\\password = [redacted]}{ }};
+\node[cls] (list) at (13.5,0) {\uml{53mm}{\underline{work: TaskList}}{id = 1\\ownerId = 1\\name = "Work"}{ }};
+\node[cls] (task1) at (9,-5) {\uml{60mm}{\underline{study: Task}}{id = 1; listId = 1\\title = "Study"\\priority = HIGH\\deadline = 2027-01-02\\status = PENDING}{ }};
+\node[cls] (task2) at (16,-5) {\uml{60mm}{\underline{read: Task}}{id = 2; listId = 1\\title = "Read"\\priority = LOW\\deadline = null\\status = DONE}{ }};
+\node[obj,text width=45mm] at (3,-5) {Computed ListSummary\\id = 1, name = Work\\remaining = 1};
+\draw (session.east)--(user.west);
+\draw (user.east)--node[above]{owns}(list.west);
+\draw (list.south)--++(0,-.6)-|(task1.north);
+\draw (list.south)--++(0,-.6)-|(task2.north);
+\end{tikzpicture}
+\end{document}

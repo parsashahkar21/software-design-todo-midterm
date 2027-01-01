@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Member: View lists"])
+    B["1. Request own lists"]
+    C["2. Find lists for owner"]
+    D["3. Count PENDING tasks per list"]
+    E["4. Show ID, name, remaining count"]
+    O[("Objects: Session, TaskList, Task")]
+    X["Alternative: Guest: reject; empty result: show message"]
+    A --> B --> C --> D --> E
+    C -. reads .-> O
+    C -. invalid or empty .-> X
+    D -. alternative .-> X

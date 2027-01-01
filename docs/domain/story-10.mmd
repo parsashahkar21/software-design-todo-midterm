@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Member: Change status"])
+    B["1. Select task and target status"]
+    C["2. Resolve own task"]
+    D["3. Check status differs"]
+    E["4. Save new status; counts derive live"]
+    O[("Objects: Session, Task, TaskList")]
+    X["Alternative: Guest / missing / foreign / same status: reject"]
+    A --> B --> C --> D --> E
+    C -. reads .-> O
+    C -. invalid or empty .-> X
+    D -. alternative .-> X

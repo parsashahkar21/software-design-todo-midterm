@@ -1,0 +1,45 @@
+classDiagram
+direction LR
+class User {
+  +long id
+  +Username username
+  +PasswordDigest password
+}
+class TaskList {
+  +long id
+  +long ownerId
+  +ListName name
+}
+class Task {
+  +long id
+  +long listId
+  +Title title
+  +Priority priority
+  +LocalDate deadline
+  +TaskStatus status
+  +edit(Title, Priority, LocalDate) Task
+  +changeStatus(TaskStatus) Task
+  +overdue(LocalDate) boolean
+}
+class Session {
+  -Long userId
+  +login(long)
+  +logout()
+  +requireUserId() long
+}
+class Priority {
+  <<enumeration>>
+  LOW
+  MEDIUM
+  HIGH
+}
+class TaskStatus {
+  <<enumeration>>
+  PENDING
+  DONE
+}
+User "1" --> "0..*" TaskList : owns
+TaskList "1" --> "0..*" Task : contains
+Session "0..*" --> "0..1" User : current
+Task --> Priority
+Task --> TaskStatus

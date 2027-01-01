@@ -1,0 +1,30 @@
+PASS US01
+PASS US02
+PASS US03
+PASS US04
+PASS US05
+PASS US06
+PASS US07
+PASS US08
+PASS US09
+PASS US10
+PASS US11
+PASS US12
+PASS CLI integration
+PASS 105 assertions
+PASS US01
+PASS US02
+PASS US03
+PASS US04
+PASS US05
+PASS US06
+PASS US07
+PASS US08
+PASS US09
+PASS US10
+PASS US11
+PASS US12
+PASS CLI integration
+PASS 105 assertions
+PASS repository contracts and substitution (23 assertions)
+PASS behavior parity: all 12 stories, assertion count and CLI transcript match

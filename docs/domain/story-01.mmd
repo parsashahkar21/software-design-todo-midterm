@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Guest: Register"])
+    B["1. Enter credentials"]
+    C["2. Trim username; validate length"]
+    D["3. Check unique username"]
+    E["4. Store salted password digest"]
+    O[("Objects: Username, password, Account")]
+    X["Alternative: Missing/short/duplicate: reject; no account"]
+    A --> B --> C --> D --> E
+    C -. reads .-> O
+    C -. invalid or empty .-> X
+    D -. alternative .-> X

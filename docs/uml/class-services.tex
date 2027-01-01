@@ -1,0 +1,26 @@
+\documentclass[tikz,border=8pt]{standalone}
+\input{diagram-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\node[cls] (main) at (0,0) {\uml{46mm}{Main}{\textit{composition root}}{+ application(Clock): Actions\\+ main(String[]): void}};
+\node[cls] (cli) at (6,0) {\uml{58mm}{ConsoleUi}{- actions: Actions\\- in: BufferedReader\\- out: PrintWriter}{+ ConsoleUi(Actions, Reader, PrintWriter)\\+ run(): void}};
+\node[cls] (actions) at (13.5,0) {\uml{68mm}{\textless interface\textgreater\ Actions}{\textit{presentation port}}{+ register, login, logout, requireLogin\\+ loggedIn, createList, lists, deleteList\\+ addTask, tasks, editTask, changeStatus\\+ checkTask, deleteTask, overdue}};
+\node[cls] (facade) at (13.5,-4) {\uml{68mm}{TodoService}{- auth: AuthService\\- lists: ListService\\- tasks: TaskService}{+ TodoService(AuthService, ListService, TaskService)\\+ Actions operations (delegate)}};
+\node[cls] (auth) at (0,-8.4) {\uml{61mm}{AuthService}{- users: UserRepository\\- session: Session\\- hasher: PasswordHasher}{+ AuthService(UserRepository, Session, PasswordHasher)\\+ register(String,String), login(String,String)\\+ logout(), requireLogin(), loggedIn(): boolean}};
+\node[cls] (ls) at (7.2,-8.4) {\uml{62mm}{ListService}{- lists: ListRepository\\- tasks: TaskRepository\\- ownership: Ownership}{+ ListService(ListRepository, TaskRepository, Ownership)\\+ createList(String): long\\+ lists(): List<ListSummary>\\+ deleteList(long): void}};
+\node[cls] (ts) at (14.6,-8.4) {\uml{71mm}{TaskService}{- tasks: TaskRepository\\- lists: ListRepository\\- ownership: Ownership\\- clock: Clock}{+ TaskService(TaskRepository, ListRepository, Ownership, Clock)\\+ addTask(long,String,Priority,LocalDate): long\\+ tasks(long): List<Task>\\+ editTask(long,String,Priority,boolean,LocalDate)\\+ changeStatus(long,TaskStatus), checkTask(long)\\+ deleteTask(long,boolean): boolean\\+ overdue(): List<OverdueTask>}};
+\node[cls] (own) at (7.2,-15.0) {\uml{62mm}{Ownership}{- session: Session\\- lists: ListRepository\\- tasks: TaskRepository}{+ Ownership(Session,ListRepository,TaskRepository)\\+ userId(): long\\+ ownList(long): TaskList\\+ ownTask(long): Task}};
+\node[cls] (hash) at (0,-15.0) {\uml{61mm}{PasswordHasher}{- random: SecureRandom\\- ITERATIONS: int = 600000}{+ hash(String): PasswordDigest\\+ matches(String,PasswordDigest): boolean}};
+\node[cls] (dto) at (14.6,-15.0) {\uml{71mm}{Read models (records)}{ListSummary: id, name, remaining\\OverdueTask: task, listName}{+ record accessors}};
+\draw[dep] (main.east)--(cli.west);
+\draw[rel] (cli.east)--(actions.west);
+\draw[impl] (facade.north)--(actions.south);
+\draw[rel] (facade.south) -- ++(0,-.4) -| (auth.north);
+\draw[rel] (facade.south) -- ++(0,-.4) -| (ls.north);
+\draw[rel] (facade.south) -- ++(0,-.4) -| (ts.north);
+\draw[rel] (auth.south) -- (hash.north);
+\draw[rel] (ls.south) -- (own.north);
+\draw[rel] (ts.south west) -- (own.north east);
+\draw[dep] (ts.south)--(dto.north);
+\end{tikzpicture}
+\end{document}
