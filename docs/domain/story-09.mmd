@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Member: Edit task"])
+    B["1. Select task and replacement fields"]
+    C["2. Resolve own task; require PENDING"]
+    D["3. Validate all replacement values"]
+    E["4. Replace task atomically"]
+    O[("Objects: Session, Task, TaskList")]
+    X["Alternative: Guest / missing / foreign / DONE / invalid: reject"]
+    A --> B --> C --> D --> E
+    C -. reads .-> O
+    C -. invalid or empty .-> X
+    D -. alternative .-> X

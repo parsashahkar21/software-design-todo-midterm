@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Member: Overdue tasks"])
+    B["1. Request overdue work"]
+    C["2. Resolve owned lists and tasks"]
+    D["3. Filter PENDING and due &lt; today"]
+    E["4. Sort by due then ID; show list name"]
+    O[("Objects: Session, Task, TaskList, Clock")]
+    X["Alternative: Guest: reject; no matches: show message"]
+    A --> B --> C --> D --> E
+    C -. reads .-> O
+    C -. invalid or empty .-> X
+    D -. alternative .-> X

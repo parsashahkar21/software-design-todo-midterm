@@ -1,0 +1,122 @@
+[
+  [
+    "Register",
+    "Guest",
+    "Username, password, Account",
+    "Enter credentials",
+    "Trim username; validate length",
+    "Check unique username",
+    "Store salted password digest",
+    "Missing/short/duplicate: reject; no account"
+  ],
+  [
+    "Login",
+    "Guest",
+    "Credentials, Account, Session",
+    "Enter credentials",
+    "Find normalized username",
+    "Verify saved digest",
+    "Set current session",
+    "Invalid credentials: reject; remain guest"
+  ],
+  [
+    "Logout",
+    "Member",
+    "Session",
+    "Request logout",
+    "Identify current session",
+    "Clear session",
+    "Show confirmation",
+    "No session: reject; remain guest"
+  ],
+  [
+    "Create list",
+    "Member",
+    "Session, ListName, TaskList",
+    "Enter list name",
+    "Validate normalized name",
+    "Check owner-scoped uniqueness",
+    "Save new list",
+    "Guest / invalid / duplicate: reject; no list"
+  ],
+  [
+    "View lists",
+    "Member",
+    "Session, TaskList, Task",
+    "Request own lists",
+    "Find lists for owner",
+    "Count PENDING tasks per list",
+    "Show ID, name, remaining count",
+    "Guest: reject; empty result: show message"
+  ],
+  [
+    "Delete list",
+    "Member",
+    "Session, TaskList, Task",
+    "Select list ID",
+    "Resolve own list",
+    "Check no tasks of either status",
+    "Remove empty list",
+    "Guest / missing / foreign / nonempty: reject"
+  ],
+  [
+    "Add task",
+    "Member",
+    "Session, TaskList, Task",
+    "Enter list ID and task data",
+    "Resolve own list; validate values",
+    "Assign ID and initial PENDING status",
+    "Save task",
+    "Guest / missing / foreign / invalid: reject"
+  ],
+  [
+    "View tasks",
+    "Member",
+    "Session, TaskList, Task",
+    "Select list ID",
+    "Resolve own list",
+    "Find tasks by list ID",
+    "Show ID, title, priority, due, status",
+    "Guest / missing / foreign: reject; empty: message"
+  ],
+  [
+    "Edit task",
+    "Member",
+    "Session, Task, TaskList",
+    "Select task and replacement fields",
+    "Resolve own task; require PENDING",
+    "Validate all replacement values",
+    "Replace task atomically",
+    "Guest / missing / foreign / DONE / invalid: reject"
+  ],
+  [
+    "Change status",
+    "Member",
+    "Session, Task, TaskList",
+    "Select task and target status",
+    "Resolve own task",
+    "Check status differs",
+    "Save new status; counts derive live",
+    "Guest / missing / foreign / same status: reject"
+  ],
+  [
+    "Delete task",
+    "Member",
+    "Session, Task, TaskList",
+    "Select task ID",
+    "Resolve own task",
+    "Request explicit confirmation",
+    "Delete task in either status",
+    "Guest / missing / foreign / cancel: no change"
+  ],
+  [
+    "Overdue tasks",
+    "Member",
+    "Session, Task, TaskList, Clock",
+    "Request overdue work",
+    "Resolve owned lists and tasks",
+    "Filter PENDING and due < today",
+    "Sort by due then ID; show list name",
+    "Guest: reject; no matches: show message"
+  ]
+]

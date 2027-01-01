@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Member: Add task"])
+    B["1. Enter list ID and task data"]
+    C["2. Resolve own list; validate values"]
+    D["3. Assign ID and initial PENDING status"]
+    E["4. Save task"]
+    O[("Objects: Session, TaskList, Task")]
+    X["Alternative: Guest / missing / foreign / invalid: reject"]
+    A --> B --> C --> D --> E
+    C -. reads .-> O
+    C -. invalid or empty .-> X
+    D -. alternative .-> X
