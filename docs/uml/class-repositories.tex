@@ -1,0 +1,24 @@
+\documentclass[tikz,border=8pt]{standalone}
+\input{diagram-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\node[cls] (users) at (0,0) {\uml{59mm}{\textless interface\textgreater\ UserRepository}{\textit{storage port}}{+ findByUsername(Username): Optional<User>\\+ insert(Username,PasswordDigest): User}};
+\node[cls] (lists) at (7,0) {\uml{61mm}{\textless interface\textgreater\ ListRepository}{\textit{storage port}}{+ findById(long): Optional<TaskList>\\+ findByOwner(long): List<TaskList>\\+ insert(long,ListName): TaskList\\+ delete(long): void}};
+\node[cls] (tasks) at (14.2,0) {\uml{75mm}{\textless interface\textgreater\ TaskRepository}{\textit{storage port}}{+ findById(long): Optional<Task>\\+ findByList(long): List<Task>\\+ insert(long,Title,Priority,LocalDate,TaskStatus): Task\\+ replace(Task): void\\+ delete(long): void}};
+\node[cls] (um) at (0,-5) {\uml{59mm}{InMemoryUserRepository}{- data: Map<Long,User>\\- nextId: long}{+ UserRepository operations}};
+\node[cls] (lm) at (7,-5) {\uml{61mm}{InMemoryListRepository}{- data: Map<Long,TaskList>\\- nextId: long}{+ ListRepository operations}};
+\node[cls] (tm) at (14.2,-5) {\uml{75mm}{InMemoryTaskRepository}{- data: Map<Long,Task>\\- nextId: long}{+ TaskRepository operations}};
+\node[box,text width=58mm] (a) at (3,2.8) {AuthService\\constructor: UserRepository};
+\node[box,text width=60mm] (l) at (10,2.8) {ListService / Ownership\\constructor: ListRepository, TaskRepository};
+\node[box,text width=72mm] (t) at (18,2.8) {TaskService\\constructor: TaskRepository, ListRepository};
+\draw[dep] (a.south)--(users.north);
+\draw[dep] (l.south)--(lists.north);
+\draw[dep] (l.south east)--(tasks.north west);
+\draw[dep] (t.south)--(tasks.north);
+\draw[dep] (t.south west)--(lists.north east);
+\draw[impl] (um.north)--(users.south);
+\draw[impl] (lm.north)--(lists.south);
+\draw[impl] (tm.north)--(tasks.south);
+\node[obj,text width=125mm] at (10.5,-8.7) {Search returns Optional.empty or an empty immutable snapshot; storage failure throws DataAccessException. Main constructs implementations.};
+\end{tikzpicture}
+\end{document}

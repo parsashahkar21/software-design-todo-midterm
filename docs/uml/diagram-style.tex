@@ -1,0 +1,21 @@
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+\definecolor{ink}{HTML}{1B3447}
+\definecolor{bluefill}{HTML}{ECF4F8}
+\definecolor{teal}{HTML}{18746D}
+\definecolor{mint}{HTML}{EAF7F2}
+\definecolor{amber}{HTML}{FFF3E2}
+\tikzset{>=Stealth,
+  every node/.style={font=\sffamily\small,text=ink},
+  box/.style={draw=ink,rounded corners=2pt,fill=bluefill,align=center,minimum height=7mm,inner sep=4pt},
+  actionbox/.style={draw=ink,rounded corners=3pt,fill=bluefill,align=center,text width=42mm,minimum height=8mm,inner sep=3pt},
+  errorbox/.style={draw=orange!70!black,rounded corners=3pt,fill=amber,align=center,text width=39mm,inner sep=4pt},
+  obj/.style={draw=teal,fill=mint,rounded corners=2pt,align=center,inner sep=4pt},
+  cls/.style={draw=ink,fill=white,anchor=north west,inner sep=0pt,align=left},
+  dep/.style={dashed,-{Stealth},draw=ink},
+  rel/.style={-{Stealth},draw=ink},
+  impl/.style={dashed,-{Triangle[open,length=3mm,width=3mm]},draw=ink},
+  flow/.style={-{Stealth},thick,draw=ink},
+  life/.style={dashed,gray,thick},
+  actor/.style={draw=teal,fill=mint,rounded corners=3pt,align=center,minimum height=8mm,inner sep=4pt},
+}
+\newcommand{\uml}[4]{\begin{tabular}{@{\hspace{3pt}}l@{\hspace{3pt}}}\parbox{#1}{\vspace{2pt}\centering\small\bfseries #2\par\vspace{2pt}}\\\hline\parbox{#1}{\vspace{2pt}\ttfamily\scriptsize #3\par\vspace{2pt}}\\\hline\parbox{#1}{\vspace{2pt}\ttfamily\scriptsize #4\par\vspace{2pt}}\end{tabular}}
