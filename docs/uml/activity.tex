@@ -1,0 +1,29 @@
+\documentclass[tikz,border=8pt]{standalone}
+\input{diagram-style.tex}
+\begin{document}
+\begin{tikzpicture}[node distance=8mm]
+\node[circle,fill=ink,inner sep=3pt] (start) {};
+\node[actionbox,below=of start] (input) {CLI: enter task ID and edits};
+\node[diamond,draw=ink,fill=bluefill,aspect=2,align=center,below=of input] (auth) {Logged in and\\owns task?};
+\node[diamond,draw=ink,fill=bluefill,aspect=2,align=center,below=of auth] (pending) {PENDING?};
+\node[actionbox,below=of pending] (validate) {TaskService: build candidate; validate new values};
+\node[diamond,draw=ink,fill=bluefill,aspect=2,align=center,below=of validate] (valid) {All valid?};
+\node[actionbox,below=of valid] (save) {Repository: replace candidate};
+\node[actionbox,below=of save] (ok) {CLI: display success};
+\node[errorbox,right=34mm of pending] (reject) {Reject with appropriate message; repository unchanged};
+\node[errorbox,right=34mm of save] (failure) {DataAccessException; show data-access error};
+\node[circle,draw=ink,fill=ink,double=white,double distance=1pt,inner sep=3pt,below=of ok] (end) {};
+\draw[flow] (start)--(input);\draw[flow] (input)--(auth);
+\draw[flow] (auth)--node[left]{yes}(pending);
+\draw[flow] (pending)--node[left]{yes}(validate);
+\draw[flow] (validate)--(valid);
+\draw[flow] (valid)--node[left]{yes}(save);
+\draw[flow] (save)--node[left]{success}(ok);\draw[flow] (ok)--(end);
+\draw[flow] (auth.east) -- node[above]{no} ++(1.5,0) |- (reject.north);
+\draw[flow] (pending.east)--node[above]{no}(reject.west);
+\draw[flow] (valid.east)--node[above]{no} ++(1.5,0) |- (reject.south);
+\draw[flow] (save.east)--node[above]{failure}(failure.west);
+\draw[flow] (reject.east) -- ++(1.7,0) |- (end.east);
+\draw[flow] (failure.east) -- ++(.8,0) |- (end.east);
+\end{tikzpicture}
+\end{document}
