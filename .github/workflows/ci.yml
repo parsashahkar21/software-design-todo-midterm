@@ -1,0 +1,21 @@
+name: Verify Java and behavior
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify original and refactored behavior
+        run: |
+          git show-ref --verify --quiet refs/heads/phase/02-initial || git branch phase/02-initial origin/phase/02-initial
+          ./scripts/compare.sh
