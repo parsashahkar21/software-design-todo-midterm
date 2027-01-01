@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Member: Delete task"])
+    B["1. Select task ID"]
+    C["2. Resolve own task"]
+    D["3. Request explicit confirmation"]
+    E["4. Delete task in either status"]
+    O[("Objects: Session, Task, TaskList")]
+    X["Alternative: Guest / missing / foreign / cancel: no change"]
+    A --> B --> C --> D --> E
+    C -. reads .-> O
+    C -. invalid or empty .-> X
+    D -. alternative .-> X

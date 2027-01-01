@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Member: Logout"])
+    B["1. Request logout"]
+    C["2. Identify current session"]
+    D["3. Clear session"]
+    E["4. Show confirmation"]
+    O[("Objects: Session")]
+    X["Alternative: No session: reject; remain guest"]
+    A --> B --> C --> D --> E
+    C -. reads .-> O
+    C -. invalid or empty .-> X
+    D -. alternative .-> X

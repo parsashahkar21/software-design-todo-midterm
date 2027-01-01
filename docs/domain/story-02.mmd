@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Guest: Login"])
+    B["1. Enter credentials"]
+    C["2. Find normalized username"]
+    D["3. Verify saved digest"]
+    E["4. Set current session"]
+    O[("Objects: Credentials, Account, Session")]
+    X["Alternative: Invalid credentials: reject; remain guest"]
+    A --> B --> C --> D --> E
+    C -. reads .-> O
+    C -. invalid or empty .-> X
+    D -. alternative .-> X
