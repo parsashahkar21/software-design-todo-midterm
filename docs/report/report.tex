@@ -1,0 +1,182 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=18mm,bottom=19mm,left=20mm,right=20mm]{geometry}
+\usepackage{graphicx,xcolor,booktabs,array,tabularx,pdflscape,fancyhdr,hyperref}
+\usepackage{setspace}
+\usepackage{xepersian}
+\settextfont[Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold]{Amiri}
+\setlatintextfont[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic]{lmroman10}
+\setdigitfont[Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold]{Amiri}
+\definecolor{navy}{HTML}{18384E}
+\definecolor{teal}{HTML}{176B66}
+\definecolor{pale}{HTML}{EAF4F1}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=navy,pdftitle={To Do List - Software Design Midterm},pdfauthor={Parsa Shahkar}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\color{navy} میان‌ترم عملی فردی \enspace | \enspace اصول طراحی نرم‌افزار}
+\fancyhead[L]{\small\lr{To Do List}}
+\fancyfoot[R]{\small پارسا شاهکار \enspace | \enspace ۴۰۲۱۳۴۲۲}
+\fancyfoot[L]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{17pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setstretch{1.17}
+\emergencystretch=3em
+\newcommand{\heading}[1]{\clearpage{\Large\bfseries\color{navy}#1}\par\vspace{2mm}\textcolor{teal}{\rule{\linewidth}{1pt}}\par}
+\newcommand{\subhead}[1]{\par\vspace{1mm}{\large\bfseries\color{teal}#1}\par}
+\newcommand{\codeword}[1]{\lr{#1}}
+\newcommand{\storyfig}[2]{\begin{center}\includegraphics[width=0.91\linewidth,height=0.32\textheight,keepaspectratio]{../domain/rendered/story-#1.pdf}\par\small #2\end{center}}
+\newcommand{\caseentry}[4]{\subhead{#1}\textbf{رابط:} #2\par\textbf{سرویس و مخزن:}\par #3\par\textbf{مقایسه:} #4\par\vspace{1mm}}
+\newcommand{\diagramland}[3]{\begin{landscape}\thispagestyle{plain}{\Large\bfseries\color{navy}#1}\par\vspace{2mm}\begin{center}\includegraphics[width=0.98\linewidth,height=0.77\textheight,keepaspectratio]{../uml/#2.pdf}\par\small #3\end{center}\end{landscape}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{11mm}
+{\Large\color{navy} دانشکدهٔ ریاضی و علوم کامپیوتر}\par
+{\large درس اصول طراحی نرم‌افزار}\par
+\vspace{10mm}
+\textcolor{teal}{\rule{\linewidth}{1.5pt}}
+\vspace{5mm}
+{\Huge\bfseries\color{navy} مدیریت کارهای روزانه}\par
+{\Large\lr{To Do List}}\par
+{\large گزارش میان‌ترم عملی فردی}\par
+\vspace{10mm}
+\begin{tabular}{r l}
+\textbf{دانشجو} & پارسا شاهکار\\
+\textbf{شماره دانشجویی} & ۴۰۲۱۳۴۲۲\\
+\textbf{استاد درس} & دکتر هانیه فلاح\\
+\textbf{سرتدریسیار} & امیر محمد ذاکر\\
+\textbf{زبان و محیط} & \lr{Java 17+, CLI, In-Memory}\\
+\end{tabular}
+\vspace{8mm}
+\subhead{نشانی مقصد مخزن}
+\begin{latin}\small\href{https://github.com/parsashahkar21/software-design-todo-midterm}{https://github.com/parsashahkar21/software-design-todo-midterm}\end{latin}
+این نشانی برای انتشار مخزن شخصی در نظر گرفته شده است؛ وضعیت انتشار و ادغام‌های واقعی در بخش مدیریت نسخه توضیح داده شده‌اند.
+\vfill
+\colorbox{pale}{\parbox{0.94\linewidth}{\textbf{خلاصهٔ اعتبارسنجی}\par
+۱۲ داستان کاربری، ۱۰۵ بررسی مشترک در نسخهٔ اولیه و نهایی، تطابق کامل متن خروجی CLI و ۲۳ بررسی تکمیلی قرارداد مخزن‌ها.}}
+\vspace{6mm}
+
+\heading{۱. طراحی دامنه و قواعد}
+\subhead{هدف و نقش‌ها}
+کاربر مهمان می‌تواند ثبت‌نام و ورود کند؛ ثبت‌نام نشست ایجاد نمی‌کند. کاربر واردشده فقط فهرست‌ها و کارهای خودش را مدیریت می‌کند. خروج، نشست جاری را پاک می‌کند و انجام داستان‌های ۴ تا ۱۲ را تا ورود دوباره ممنوع می‌سازد.
+\subhead{موجودیت‌ها و اشیای مقداری}
+\textbf{حساب (\lr{User}):} شناسه، نام کاربری نرمال‌شده و چکیدهٔ رمز. هر حساب صفر تا چند فهرست دارد.\par
+\textbf{فهرست (\lr{TaskList}):} شناسه، شناسهٔ مالک و نام؛ دقیقاً یک مالک و صفر تا چند کار دارد. تعداد کارهای باقی‌مانده از وضعیت کارهای آن محاسبه می‌شود.\par
+\textbf{کار (\lr{Task}):} شناسه، شناسهٔ فهرست، عنوان، اولویت، مهلت اختیاری و وضعیت؛ دقیقاً متعلق به یک فهرست است. رفتارهای دامنه: ویرایش، تغییر وضعیت و تشخیص عقب‌افتادگی.\par
+\textbf{نشست (\lr{Session}):} صفر یا یک حساب جاری؛ متدهای ورود، خروج و الزام ورود. نام‌ها، عنوان، چکیدهٔ رمز، اولویت و وضعیت با رکورد یا نوع شمارشی مدل شده‌اند؛ مهلت از نوع \lr{LocalDate} است.
+\subhead{ناورداها و تصمیم‌ها}
+نام کاربری پس از حذف فاصلهٔ ابتدا و انتها یکتا و رمز عبور حداقل ۸ نویسه است؛ رمز خام ذخیره نمی‌شود. نام فهرست ۱ تا ۴۰ نویسه و برای هر مالک یکتا؛ عنوان ۱ تا ۸۰ نویسه و تکرارش مجاز است. طول بر اساس کدپوینت یونی‌کد، مقایسهٔ نام حساس به حروف است. اولویت سه‌حالته، وضعیت اولیه انجام‌نشده، مهلت اختیاری ولی مهلت جدید نباید پیش از امروز باشد.
+\par
+حذف فهرست فقط در صورت نبود هر نوع کار؛ ویرایش فقط کار انجام‌نشده؛ تغییر وضعیت تکراری مردود؛ حذف کار با تأیید. شناسهٔ ناموجود یا نامتعلق بدون افشای تفاوت با پیام «مورد یافت نشد» رد می‌شود. تمام اعتبارسنجی‌ها پیش از نوشتن انجام می‌شوند تا درخواست مردود داده را تغییر ندهد.
+\par
+منابع اصلی مدل و داستان‌ها در \codeword{docs/domain/} قرار دارند. نمودار کلاس دامنه با تعدد روابط در بخش ۵ آمده است.
+
+\heading{۲. داستان‌های دامنه — حساب}
+\storyfig{01}{داستان ۱: ثبت‌نام؛ مسیر تکراری یا ورودی نامعتبر جدا شده است.}
+\storyfig{02}{داستان ۲: ورود؛ اعتبارسنجی رمز ذخیره‌شده و ایجاد نشست.}
+\heading{۲. داستان‌های دامنه — نشست و فهرست}
+\storyfig{03}{داستان ۳: خروج و پاک کردن نشست جاری.}
+\storyfig{04}{داستان ۴: ساخت فهرست با نام معتبر و یکتا در محدودهٔ مالک.}
+\heading{۲. داستان‌های دامنه — فهرست}
+\storyfig{05}{داستان ۵: مشاهدهٔ فهرست‌ها و شمارش کارهای انجام‌نشده.}
+\storyfig{06}{داستان ۶: حذف فهرست فقط در صورت نداشتن هیچ کار.}
+\heading{۲. داستان‌های دامنه — کار}
+\storyfig{07}{داستان ۷: ساخت کار با وضعیت اولیه و مهلت معتبر یا بدون مهلت.}
+\storyfig{08}{داستان ۸: نمایش پنج فیلد کارهای فهرستِ کاربر.}
+\heading{۲. داستان‌های دامنه — تغییر کار}
+\storyfig{09}{داستان ۹: ویرایش اتمی کارِ انجام‌نشده؛ ورودی نامعتبر بدون تغییر.}
+\storyfig{10}{داستان ۱۰: تغییر وضعیت دوطرفه و به‌روز شدن تعداد باقی‌مانده.}
+\heading{۲. داستان‌های دامنه — حذف و پیگیری}
+\storyfig{11}{داستان ۱۱: حذف کار با تأیید؛ انصراف بدون تغییر.}
+\storyfig{12}{داستان ۱۲: کارهای عقب‌افتاده از تمام فهرست‌ها با ترتیب مهلت و شناسه.}
+
+\heading{۳. پیاده‌سازی و بازطراحی معماری}
+\subhead{نسخهٔ اولیه}
+برنامهٔ جاوا شامل مدل، رابط خط فرمان فارسی، سرویس و کلاس راه‌انداز است. شاخهٔ ثبت نسخهٔ اولیه:\par\lr{phase/02-initial}\par سرویس \lr{TodoService} قواعد و نقشه‌های درون‌حافظه‌ای را مستقیماً مدیریت می‌کرد. قرارداد \lr{Actions} و رابط خط فرمان از ابتدا جدا بودند.
+\subhead{نسخهٔ نهایی: معماری لایه‌ای}
+\begin{LTR}
+\begin{center}
+\texttt{Main $\rightarrow$ ConsoleUi $\rightarrow$ Actions $\leftarrow$ TodoService}\par
+\texttt{$\downarrow$}\par
+\small\texttt{AuthService / ListService / TaskService $\rightarrow$ Repository Interfaces}\par
+\texttt{$\uparrow$ implements}\par
+\texttt{InMemory Repositories}
+\end{center}
+\end{LTR}
+\lr{Main} فقط سیم‌بندی انجام می‌دهد؛ \lr{ConsoleUi} ورودی، نمایش و تأیید را مدیریت می‌کند. \lr{AuthService} حساب و نشست، \lr{ListService} فهرست، \lr{TaskService} کار و \lr{Ownership} قواعد مالکیت را انجام می‌دهند. سه واسط مخزن، ذخیره و جست‌وجو را از منطق سرویس جدا می‌کنند. مخزن‌های درون‌حافظه‌ای تنها در راه‌انداز ساخته می‌شوند. ساعت از سازنده تزریق می‌شود تا آزمون تاریخ تکرارپذیر باشد. رمز با \lr{PBKDF2-HMAC-SHA256} و نمک تصادفی ۱۶ بایتی ذخیره می‌شود.
+\subhead{پنج اصل SOLID}
+\textbf{مسئولیت واحد (\lr{SRP}):} منطق حساب، فهرست، کار، مالکیت، نمایش و ذخیره به کلاس‌های مستقل تقسیم شده‌اند.\par
+\textbf{باز/بسته (\lr{OCP}):} جایگزینی مخزن با پیاده‌سازی دیگر با تغییر سیم‌بندی، نه تغییر سرویس.\par
+\textbf{جانشینی لیسکوف (\lr{LSP}):} پیاده‌سازی‌ها قرارداد جست‌وجوی موفق بدون نتیجه و خطای واقعی را رعایت می‌کنند؛ آزمون مخزن جانشینِ خراب نیز وجود دارد.\par
+\textbf{تفکیک واسط‌ها (\lr{ISP}):} واسط حساب، فهرست و کار مستقل هستند؛ سرویس‌ها فقط واسط‌های لازم را می‌گیرند.\par
+\textbf{وارونگی وابستگی (\lr{DIP}):} سرویس‌ها به واسط‌ها وابسته‌اند، نه مخزن‌های مشخص. سازنده‌ها وابستگی‌ها را دریافت می‌کنند.
+
+\heading{۴. قرارداد مخزن‌ها}
+هر متد جست‌وجو نتیجهٔ مطابق یا نتیجهٔ خالی (\lr{Optional.empty} یا فهرست خالی) برمی‌گرداند. خطای واقعی دسترسی به داده‌ها با \lr{DataAccessException} اعلام می‌شود، نه نتیجهٔ خالی. تمام نتایج فهرستی snapshot تغییرناپذیرند. شناسه‌ها در عملیات درج تولید می‌شوند؛ نوشتن اتمی است. پیش‌شرط مقادیر معتبر دامنه و مالکیت به عهدهٔ سرویس است. برنامه تک‌ریسمانی است.
+\subhead{\lr{UserRepository}}
+\textbf{\lr{findByUsername(Username): Optional<User>}} حساب منطبق یا خالی؛ حساس به بزرگی حروف.\par
+\textbf{\lr{insert(Username, PasswordDigest): User}} حساب با شناسهٔ مثبت جدید ذخیره می‌شود؛ نام تکراری یا شکست، خطا، بدون تغییر.
+\subhead{\lr{ListRepository}}
+\textbf{\lr{findById(long): Optional<TaskList>}} شناسهٔ موجود یا خالی.\par
+\textbf{\lr{findByOwner(long): List<TaskList>}} تمام فهرست‌های مالک یا فهرست خالی. ترتیب را سرویس مشخص می‌کند.\par
+\textbf{\lr{insert(long, ListName): TaskList}} فهرست با شناسهٔ جدید؛ نام تکراری مالک یا شکست، خطا.\par
+\textbf{\lr{delete(long): void}} حذف فهرست موجود؛ نبود شناسه یا شکست، خطا؛ بررسی خالی‌بودن در سرویس.
+\subhead{\lr{TaskRepository}}
+\textbf{\lr{findById(long): Optional<Task>}} کار منطبق یا خالی.\par
+\textbf{\lr{findByList(long): List<Task>}} کارهای فهرست یا فهرست خالی.\par
+\textbf{\lr{insert(long, Title, Priority, LocalDate, TaskStatus): Task}}\par کار با شناسهٔ جدید؛ شکست، خطا.\par
+\textbf{\lr{replace(Task): void}} جایگزینی کار موجود با همان شناسه و فهرست؛ نبود یا ناسازگاری، خطا و بدون تغییر.\par
+\textbf{\lr{delete(long): void}} حذف کار موجود؛ نبود یا شکست، خطا.
+\par
+برای هر واسط یک کلاس \lr{InMemory} در مسیر \codeword{repository/memory} پیاده‌سازی شده و مستندات کامل در \codeword{docs/architecture.md} ثبت شده است.
+
+\heading{۴. مسئولیت و مقایسهٔ رفتار — داستان‌های ۱ تا ۴}
+\caseentry{۱. ثبت‌نام}{نام و رمز، نمایش نتیجه.}{\lr{AuthService.register} نام/رمز را اعتبارسنجی و هش می‌کند؛\par \lr{UserRepository.findByUsername, insert}.}{در هر دو نسخه حساب معتبر ساخته می‌شود؛ نام تکراری، نام خالی و رمز کوتاه رد می‌شود؛ بعد از ثبت‌نام همچنان مهمان است.}
+\caseentry{۲. ورود}{دریافت نام و رمز، پیام موفق/خطا.}{\lr{AuthService.login} حساب را از \lr{UserRepository.findByUsername} پیدا، هش را بررسی و نشست می‌سازد.}{در هر دو نسخه ورود درست موفق و ورود نادرست بدون ایجاد نشست است.}
+\caseentry{۳. خروج}{انتخاب خروج، اعلام نتیجه.}{\lr{AuthService.logout} نشست را پاک می‌کند؛ مخزن لازم نیست.}{در هر دو نسخه تمام عملیات ۴ تا ۱۲ برای مهمان رد می‌شوند.}
+\caseentry{۴. ایجاد فهرست}{دریافت نام و نمایش شناسه.}{\lr{ListService.createList} اعتبار و یکتایی مالک را بررسی؛\par \lr{ListRepository.findByOwner, insert}.}{در هر دو نسخه نام ۱ تا ۴۰ نویسه و یکتا برای مالک است؛ عملیات مردود داده را تغییر نمی‌دهد.}
+\heading{۴. مسئولیت و مقایسهٔ رفتار — داستان‌های ۵ تا ۸}
+\caseentry{۵. مشاهدهٔ فهرست‌ها}{نمایش شناسه، نام و باقی‌مانده یا پیام خالی.}{\lr{ListService.lists} شمارش \lr{PENDING}؛\par \lr{ListRepository.findByOwner}؛\par \lr{TaskRepository.findByList}.}{در هر دو نسخه فهرست خالی با صفر، نبود فهرست با پیام و فقط فهرست مالک نمایش می‌یابد.}
+\caseentry{۶. حذف فهرست}{شناسه و دلیل رد.}{\lr{ListService.deleteList} و \lr{Ownership}؛\par \lr{ListRepository.findById, delete}؛\par \lr{TaskRepository.findByList}.}{در هر دو نسخه حتی کار انجام‌شده مانع حذف است؛ فهرست واقعاً خالی قابل حذف است.}
+\caseentry{۷. افزودن کار}{شناسهٔ فهرست، عنوان، اولویت و تبدیل تاریخ میلادی.}{\lr{TaskService.addTask} اعتبارسنجی و وضعیت اولیه؛\par \lr{ListRepository.findById}؛\par \lr{TaskRepository.insert}.}{در هر دو نسخه عنوان تکراری مجاز، شناسه یکتا، مهلت معتبر یا خالی و حالت اولیه انجام‌نشده است.}
+\caseentry{۸. مشاهدهٔ کارها}{نمایش شناسه، عنوان، اولویت، مهلت و وضعیت.}{\lr{TaskService.tasks} مالکیت و ترتیب شناسه؛\par \lr{ListRepository.findById}؛\par \lr{TaskRepository.findByList}.}{در هر دو نسخه برای مهلت خالی عبارت «بدون مهلت»، برای فهرست خالی پیام، و برای شناسه نامتعلق خطا نمایش داده می‌شود.}
+\heading{۴. مسئولیت و مقایسهٔ رفتار — داستان‌های ۹ تا ۱۲}
+\caseentry{۹. ویرایش}{شناسه، مقدار جدید، علامت مساوی برای حفظ مقدار و مهلت خالی برای حذف.}{\lr{TaskService.editTask} وضعیت و همهٔ مقادیر را بررسی؛\par \lr{TaskRepository.findById, replace}؛\par \lr{ListRepository.findById}.}{در هر دو نسخه ویرایش فقط برای انجام‌نشده و اتمی است؛ تغییر نامعتبر هیچ فیلدی را تغییر نمی‌دهد.}
+\caseentry{۱۰. تغییر وضعیت}{شناسه و وضعیت هدف.}{\lr{TaskService.changeStatus} وضعیت یکسان را رد؛\par \lr{TaskRepository.findById, replace}؛\par \lr{ListRepository.findById}.}{در هر دو نسخه تغییر دوطرفه و شمارش باقی‌ماندهٔ به‌روز تأیید شد.}
+\caseentry{۱۱. حذف کار}{شناسه و تأیید صریح.}{\lr{TaskService.checkTask, deleteTask} مالکیت و تأیید؛\par \lr{TaskRepository.findById, delete}؛\par \lr{ListRepository.findById}.}{در هر دو نسخه حذف در دو وضعیت مجاز و انصراف بدون تغییر است.}
+\caseentry{۱۲. کارهای عقب‌افتاده}{نمایش کار به همراه نام فهرست.}{\lr{TaskService.overdue} از ساعت تزریق‌شده استفاده؛\par \lr{ListRepository.findByOwner}؛\par \lr{TaskRepository.findByList}.}{فقط انجام‌نشده و مهلت قبل از امروز، مرتب بر اساس تاریخ و سپس شناسه در هر دو نسخه یکسان است.}
+
+\clearpage
+\diagramland{۵. نمودار کلاس — مدل دامنه}{class-domain}{موجودیت‌ها، اشیای مقداری، فیلدها و رفتارها؛ هر فهرست یک مالک و هر کار یک فهرست دارد.}
+\diagramland{۵. نمودار کلاس — لایهٔ برنامه}{class-services}{کلاس‌های سرویس، واسط Actions، facade، مسئولیت‌ها و وابستگی‌های تزریق‌شده. امضاهای کامل در کد جاوا هستند.}
+\diagramland{۵. نمودار کلاس — مخزن‌ها}{class-repositories}{واسط‌های مستقل و پیاده‌سازی‌های درون‌حافظه‌ای؛ وابستگی سرویس‌ها به واسط است.}
+\diagramland{۵. نمودار شیء}{object}{نمونهٔ فرضی کاربر alice و فهرست Work با دو کار؛ تنها یک کار باقی‌مانده است.}
+\heading{۵. نمودار فعالیت — ویرایش کار}
+\begin{center}\includegraphics[width=0.9\linewidth,height=0.78\textheight,keepaspectratio]{../uml/activity.pdf}\par\small مسیر موفق و مسیرهای رد داستان ۹؛ جایگزینی پس از اعتبارسنجی کامل.\end{center}
+\diagramland{۵. نمودار کامپوننت}{component}{جداسازی رابط خط فرمان، سرویس، مدل، واسط مخزن و پیاده‌سازی.}
+\diagramland{۵. نمودار استقرار}{deployment}{اجرای محلی JVM و ذخیره در حافظهٔ پردازه؛ هیچ پایگاه داده یا سرور خارجی لازم نیست.}
+\diagramland{۵. نمودار توالی — تغییر وضعیت (امتیازی)}{sequence}{سناریوی تغییر وضعیت پس از بررسی اولیه شناسه؛ فراخوانی‌ها مطابق کد نهایی.}
+
+\heading{۶. نتایج بررسی و مدیریت نسخه}
+\subhead{نتایج حقیقی اجرا}
+آزمون‌های مشترک با JDK 25 نصب‌شده و گزینهٔ \lr{--release 17} کامپایل و اجرا شدند. هر دو نسخه خروجی یکسان داشتند. آزمون مخزن نیز در نسخهٔ نهایی اجرا شد.
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+\textbf{معیار} & \textbf{اولیه} & \textbf{نهایی}\\
+\midrule
+داستان‌های موفق & ۱۲ از ۱۲ & ۱۲ از ۱۲\\
+بررسی‌های پذیرش و CLI & ۱۰۵ & ۱۰۵\\
+تطابق متن CLI & \multicolumn{2}{c}{کاملاً یکسان}\\
+قرارداد مخزن/جانشینی & ندارد & ۲۳ موفق\\
+\bottomrule
+\end{tabular}
+\end{center}
+آزمون‌ها شامل حد طول، تاریخ گذشته یا نامعتبر، جداسازی کاربران، انصراف، کار انجام‌شده، شمارش باقی‌مانده، ترتیب عقب‌افتاده و اتمی‌بودن ویرایش هستند. اسکریپت \codeword{scripts/compare.sh} نسخهٔ اولیه را از تاریخچه استخراج و با نسخهٔ نهایی مقایسه می‌کند. خطای دسترسی مخزن در نسخهٔ نهایی از حساب نامعتبر یا نتیجهٔ خالی جداست. خروجی ثبت‌شده در \codeword{docs/behavior-results.txt} قرار دارد.
+\subhead{مدیریت نسخه و تحویل}
+شاخهٔ \lr{develop} از \lr{main} ساخته شده و مراحل در شش شاخهٔ \lr{phase/01-domain}، \lr{phase/02-initial}، \lr{phase/03-layered}، \lr{phase/04-uml}، \lr{phase/05-git} و \lr{phase/06-delivery} ثبت و با merge commit محلی به develop منتقل شده‌اند. پیام‌های کامیت انگلیسی با فعل امری و قالب خواسته‌شده هستند. 
+\par
+در زمان ساخت گزارش، اتصال شبکه به GitHub از محیط اجرا در دسترس نبود. بنابراین ادغام محلی به معنی PR واقعی نیست. اسکریپت \codeword{scripts/publish-github.sh} پس از دسترسی، مخزن خصوصی مقصد را ایجاد، شاخه‌ها را push، PR هر مرحله را به develop و PR نهایی را به main ادغام و یکسان بودن محتوای نهایی را بررسی می‌کند. فایل‌های منبع، PDFها، راهنمای اجرا، تست، \lr{.gitignore} و گزارش در مخزن محلی قرار می‌گیرند.
+\par
+\textbf{منبع نیازمندی‌ها:} فایل صورت‌مسئلهٔ میان‌ترم عملی فردی «مدیریت کارهای روزانه»، درس اصول طراحی نرم‌افزار، ۵ صفحه.
+\end{document}
