@@ -1,0 +1,19 @@
+\documentclass[tikz,border=8pt]{standalone}
+\input{diagram-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\node[cls] (user) at (0,0) {\uml{49mm}{User \textless record\textgreater}{- id: long\\- username: Username\\- password: PasswordDigest}{+ id(): long\\+ username(): Username\\+ password(): PasswordDigest}};
+\node[cls] (list) at (7,0) {\uml{50mm}{TaskList \textless record\textgreater}{- id: long\\- ownerId: long\\- name: ListName}{+ id(): long\\+ ownerId(): long\\+ name(): ListName}};
+\node[cls] (task) at (14,0) {\uml{67mm}{Task \textless record\textgreater}{- id, listId: long\\- title: Title\\- priority: Priority\\- deadline: LocalDate [0..1]\\- status: TaskStatus}{+ edit(Title, Priority, LocalDate): Task\\+ changeStatus(TaskStatus): Task\\+ overdue(LocalDate): boolean}};
+\node[cls] (session) at (0,-5.1) {\uml{49mm}{Session}{- userId: Long [0..1]}{+ login(long): void\\+ logout(): void\\+ requireUserId(): long\\+ loggedIn(): boolean}};
+\node[cls] (values) at (7,-5.1) {\uml{50mm}{Value records}{Username.value: String\\ListName.value: String\\Title.value: String\\PasswordDigest.salt: String\\PasswordDigest.hash: String\\PasswordDigest.iterations: int}{+ value(): String (name/title)\\+ salt(), hash(): String\\+ iterations(): int}};
+\node[cls] (enums) at (14,-5.1) {\uml{67mm}{Enumerations}{Priority: LOW, MEDIUM, HIGH\\TaskStatus: PENDING, DONE}{+ label(): String}};
+\draw[rel] (user.east)--node[above]{owns} node[below,pos=.12]{1} node[below,pos=.85]{0..*} (list.west);
+\draw[rel] (list.east)--node[above]{contains} node[below,pos=.12]{1} node[below,pos=.85]{0..*} (task.west);
+\draw[rel] (session.north)--node[right]{current 0..1} (user.south);
+\draw[dep] (user.south east) -- (values.north west);
+\draw[dep] (list.south)--(values.north);
+\draw[dep] (task.south)--(enums.north);
+\draw[dep] (task.south west)--(values.north east);
+\end{tikzpicture}
+\end{document}

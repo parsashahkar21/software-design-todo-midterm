@@ -1,0 +1,20 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{diagram-style.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small]
+\node[actor,text width=42mm] (role) at (0,0) {\bfseries US05: View lists\\Member};
+\node[actionbox] (s1) at (0,-1.26) {1. Request own lists};
+\node[actionbox] (s2) at (0,-2.52) {2. Find lists for owner};
+\node[actionbox] (s3) at (0,-3.7800000000000002) {3. Count PENDING tasks per list};
+\node[actionbox] (s4) at (0,-5.04) {4. Show ID, name, remaining count};
+\node[obj,text width=39mm] (objects) at (5.0,-0.64) {\bfseries Work objects\\Session, TaskList, Task};
+\node[errorbox] (alternative) at (5.0,-3.25) {\bfseries Alternative path\\Guest: reject; empty result: show message};
+\draw[flow] (role)--(s1);
+\draw[flow] (s1)--(s2);
+\draw[flow] (s2)--(s3);
+\draw[flow] (s3)--(s4);
+\draw[dep] (s2.north east) -| (objects.south);
+\draw[flow,orange!75!black] (s2.east) -- ++(0.36,0) |- (alternative.west);
+\draw[flow,orange!75!black] (s3.east) -- ++(0.23,0) |- (alternative.west);
+\end{tikzpicture}
+\end{document}

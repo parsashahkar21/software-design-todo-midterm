@@ -1,0 +1,23 @@
+\documentclass[tikz,border=8pt]{standalone}
+\input{diagram-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\node[box,text width=43mm] (main) at (0,3) {\textless component\textgreater\\Main / bootstrap};
+\node[box,text width=52mm] (cli) at (7,3) {\textless component\textgreater\\Presentation: ConsoleUi};
+\node[box,text width=55mm] (service) at (7,0) {\textless component\textgreater\\Application: Actions, TodoService, focused services};
+\node[box,text width=56mm] (ports) at (7,-3.0) {\textless component\textgreater\\Repository interfaces\\User / List / Task};
+\node[box,text width=55mm] (memory) at (7,-6.0) {\textless component\textgreater\\In-memory adapters\\three LinkedHashMaps};
+\node[box,text width=51mm] (model) at (14,0) {\textless component\textgreater\\Domain: records, enums, Session, Rules};
+\node[actor] (user) at (14,3) {User / terminal};
+\draw[dep] (main.east)--node[above]{constructs}(cli.west);
+\draw[dep] (main.south) |- (service.west);
+\draw[dep] (main.south) |- (memory.west);
+\draw[flow] (user.west)--(cli.east);
+\draw[rel] (cli)--node[right]{Actions}(service);
+\draw[rel] (service)--node[right]{storage ports}(ports);
+\draw[impl] (memory)--node[right]{implements}(ports);
+\draw[dep] (service)--(model);
+\draw[dep] (ports.east)-|(model.south);
+\draw[dep] (memory.east)-|(model.south);
+\end{tikzpicture}
+\end{document}

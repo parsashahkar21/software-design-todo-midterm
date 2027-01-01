@@ -1,0 +1,16 @@
+\documentclass[tikz,border=8pt]{standalone}
+\input{diagram-style.tex}
+\begin{document}
+\begin{tikzpicture}
+\node[actor] (person) at (0,0) {User};
+\node[box,text width=45mm] (terminal) at (4.2,0) {\textless executionEnvironment\textgreater\\Terminal\\UTF-8 input and output};
+\node[box,text width=60mm] (jvm) at (12.5,0) {\textless executionEnvironment\textgreater\\Java 17+ JVM\\ir.todo.Main / build/classes};
+\node[obj,text width=60mm] (memory) at (12.5,-2.6) {\textless artifact\textgreater\\In-memory maps and session\\Lost when process exits};
+\begin{scope}[on background layer]
+\node[draw=ink,rounded corners=3pt,fill=bluefill!40,fit=(terminal)(jvm)(memory),inner sep=9mm,label=above:{\bfseries\textless device\textgreater\ Local computer / OS}] {};
+\end{scope}
+\draw[flow] (person)--(terminal);
+\draw[rel] (terminal)--node[above]{stdin / stdout}(jvm);
+\draw[rel] (jvm)--node[right]{process heap}(memory);
+\end{tikzpicture}
+\end{document}
