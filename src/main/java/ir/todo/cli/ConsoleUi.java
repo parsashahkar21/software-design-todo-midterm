@@ -1,6 +1,7 @@
 package ir.todo.cli;
 
 import ir.todo.model.*;
+import ir.todo.error.DataAccessException;
 import ir.todo.service.*;
 import java.io.*;
 import java.time.LocalDate;
@@ -26,6 +27,7 @@ public final class ConsoleUi {
                 if (option.equals("0")) { out.println("خدانگهدار"); break; }
                 try { execute(option); }
                 catch (DomainException e) { out.println("خطا: " + e.getMessage()); }
+                catch (DataAccessException e) { out.println("خطا: دسترسی به داده‌ها ناموفق بود"); }
             }
         } catch (EOFException e) { out.println("\nپایان ورودی؛ عملیات ناقص ثبت نشد."); }
         out.flush();
